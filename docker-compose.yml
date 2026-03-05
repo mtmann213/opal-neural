@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  opal-trainer:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    # Use GPU support if available (requires NVIDIA Container Toolkit)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Keep the container running if needed for debugging
+    tty: true
+    stdin_open: true
